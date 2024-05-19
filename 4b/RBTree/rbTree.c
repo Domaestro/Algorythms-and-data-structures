@@ -282,9 +282,9 @@ void deleteNode(RBTree* tree, unsigned key) {
             if (node->parent->left == node) node->parent->left = replace;
             else node->parent->right = replace;
         } else tree->root = replace;
+        color = replace->color;
         child = replace->right;
         parent = replace->parent;
-        color = replace->color;
         if (parent != node) {
             if (child) child->parent = parent;
             parent->left = child;
@@ -294,8 +294,8 @@ void deleteNode(RBTree* tree, unsigned key) {
             parent = replace;
         }
         replace->parent = node->parent;
-        replace->color = node->color;
         replace->left = node->left;
+        replace->color = node->color;
         node->left->parent = replace;
 
         if (color == 'B') deleteBalance(tree, child, parent);
@@ -305,8 +305,8 @@ void deleteNode(RBTree* tree, unsigned key) {
 
     if (node->left != NULL) child = node->left;
     else child = node->right;
-    parent = node->parent;
     color = node->color;
+    parent = node->parent;
     if (child) child->parent = parent;
     if (parent) {
         if (parent->left == node) parent->left = child;
