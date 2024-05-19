@@ -89,49 +89,49 @@ void rightRotate(RBTree* tree, Node* node_y) {
 void insertBalance(RBTree* tree, Node* node) {
     Node* parent = NULL;
     Node* grandparent = NULL;
-    while ((parent = node->parent) && parent->color=='R') {
-        grandparent = parent->parent;
+    while ((node != tree->root) && (node->color != 'B') && (node->parent->color == 'R')) {
+        parent = node->parent;
+        grandparent = node->parent->parent;
         if (parent == grandparent->left) {
             Node* uncle = grandparent->right;
-            if (uncle && uncle->color=='R') {
+            if (uncle != NULL && uncle->color == 'R') {
                 grandparent->color = 'R';
-                uncle->color = 'B';
                 parent->color = 'B';
+                uncle->color = 'B';
                 node = grandparent;
-                continue;
+            } else {
+                if (node == parent->right) {
+                    leftRotate(tree, parent);
+                    node = parent;
+                    parent = node->parent;
+                }
+                rightRotate(tree, grandparent);
+                char t = parent->color;
+                parent->color = grandparent->color;
+                grandparent->color = t;
+                node = parent;
             }
-            if (parent->right == node) {
-                Node* tmp = NULL;
-                leftRotate(tree, parent);
-                tmp = parent;
-                parent = node;
-                node = tmp;
-            }
-            parent->color = 'B';
-            grandparent->color = 'R';
-            rightRotate(tree, grandparent);
         } else {
             Node* uncle = grandparent->left;
-            if (uncle && uncle->color=='R') {
+            if ((uncle != NULL) && (uncle->color == 'R')) {
                 grandparent->color = 'R';
-                uncle->color = 'B';
                 parent->color = 'B';
+                uncle->color = 'B';
                 node = grandparent;
-                continue;
+            } else {
+                if (node == parent->left) {
+                    rightRotate(tree, parent);
+                    node = parent;
+                    parent = node->parent;
+                }
+                leftRotate(tree, grandparent);
+                char t = parent->color;
+                parent->color = grandparent->color;
+                grandparent->color = t;
+                node = parent;
             }
-            if (parent->left == node) {
-                Node* tmp;
-                rightRotate(tree, parent);
-                tmp = parent;
-                parent = node;
-                node = tmp;
-            }
-            parent->color = 'B';
-            grandparent->color = 'R';
-            leftRotate(tree, grandparent);
         }
     }
-    tree->root->color = 'B';
 }
 
 // void insertBalance(RBTree* tree, Node* node) {
